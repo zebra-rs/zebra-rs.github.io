@@ -48,11 +48,12 @@ function Header({ mono, onToggleTheme, dark }) {
             <ZebraLogo size={34} mono={mono} intro />
             <span className="brand-word" style={{ fontSize: 22, letterSpacing: -0.2 }}>zebra-rs</span>
           </a>
-          <a href="https://github.com/zebra-rs/zebra-rs/releases/tag/v26.11.4" target="_blank" rel="noopener" className="pill mono brand-pill" title="Release notes — v26.11.4">
-            <span className="dot2" style={{ background: "var(--accent)" }}/> v26.11.4
+          <a href="https://github.com/zebra-rs/zebra-rs/releases/tag/v26.12.1" target="_blank" rel="noopener" className="pill mono brand-pill" title="Release notes — v26.12.1">
+            <span className="dot2" style={{ background: "var(--accent)" }}/> v26.12.1
           </a>
         </div>
         <nav className="site-nav">
+          <a className="nav-link nav-link-secondary" href="sonic.html" style={{ color: "var(--fg-soft)" }}>SONiC</a>
           <a className="nav-link nav-link-secondary" href="ai.html" style={{ color: "var(--fg-soft)" }}>AI</a>
           <a className="nav-link nav-link-secondary" href="evpn.html" style={{ color: "var(--fg-soft)" }}>EVPN</a>
           <a className="nav-link nav-link-secondary" href="news.html" style={{ color: "var(--fg-soft)" }}>news</a>
@@ -442,41 +443,36 @@ function ViewSwitch({ view, setView }) {
   );
 }
 
-/* ─────────────────────────── EVPN service × encapsulation matrix ─────────────────────────── */
-function EvpnMatrix() {
-  const cols = ["VXLAN", "SR-MPLS", "SRv6"];
+/* ─────────────────────────── SONiC: where zebra-rs connects ─────────────────────────── */
+function SonicSeams() {
   const rows = [
-    ["E-LINE", "point to point", ["cradle", "cradle", "cradle"]],
-    ["E-LAN", "multipoint", ["kernel or cradle", "cradle", "cradle"]],
-    ["E-TREE", "rooted multipoint", ["cradle", "cradle", "cradle"]],
+    ["Routes to the ASIC", "FPM to fpmsyncd, with the offload acknowledgement"],
+    ["Configuration", "CONFIG_DB tables and BGP in one commit"],
+    ["SONiC's show / config", "unchanged: vtysh answers in FRR's JSON"],
+    ["Below the bgp container", "fpmsyncd, orchagent, syncd and SAI untouched"],
   ];
-  const cell = { padding: "9px 12px", borderBottom: "1px solid var(--border)", textAlign: "left" };
+  const cell = { padding: "9px 12px", borderBottom: "1px solid var(--border)", textAlign: "left", verticalAlign: "top" };
   return (
     <div style={{ border: "1px solid var(--border-strong)", borderRadius: 10, overflow: "hidden", background: "var(--bg-card)", maxWidth: 540, margin: "0 0 26px" }}>
       <table className="mono" style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5 }}>
         <thead>
           <tr style={{ background: "var(--bg-soft)" }}>
-            <th style={{ ...cell, color: "var(--fg-muted)", fontWeight: 500, fontSize: 10.5, letterSpacing: ".1em", textTransform: "uppercase" }}>service</th>
-            {cols.map(c => <th key={c} style={{ ...cell, color: "var(--fg)", fontWeight: 500 }}>{c}</th>)}
+            <th style={{ ...cell, color: "var(--fg-muted)", fontWeight: 500, fontSize: 10.5, letterSpacing: ".1em", textTransform: "uppercase" }}>seam</th>
+            <th style={{ ...cell, color: "var(--fg)", fontWeight: 500 }}>with zebra-rs</th>
           </tr>
         </thead>
         <tbody>
-          {rows.map(([name, shape, vals], i) => (
+          {rows.map(([name, how]) => (
             <tr key={name}>
-              <td style={{ ...cell, borderBottom: i === rows.length - 1 ? 0 : cell.borderBottom }}>
-                <div style={{ color: "var(--fg)" }}>{name}</div>
-                <div style={{ color: "var(--fg-muted)", fontSize: 10.5 }}>{shape}</div>
+              <td style={{ ...cell, color: "var(--fg)", whiteSpace: "nowrap" }}>{name}</td>
+              <td style={{ ...cell, color: "var(--fg-soft)" }}>
+                <span style={{ color: "#4ec17a", marginRight: 6 }}>✓</span>{how}
               </td>
-              {vals.map((v, j) => (
-                <td key={j} style={{ ...cell, borderBottom: i === rows.length - 1 ? 0 : cell.borderBottom, color: "var(--fg-soft)" }}>
-                  <span style={{ color: "#4ec17a", marginRight: 6 }}>✓</span>{v}
-                </td>
-              ))}
             </tr>
           ))}
         </tbody>
       </table>
-      <a href="evpn.html" className="mono" style={{ display: "block", padding: "9px 12px", fontSize: 11.5, borderTop: "1px solid var(--border)", color: "var(--accent)" }}>read the EVPN write-up →</a>
+      <a href="sonic.html" className="mono" style={{ display: "block", padding: "9px 12px", fontSize: 11.5, color: "var(--accent)" }}>read the SONiC guide →</a>
     </div>
   );
 }
@@ -486,21 +482,21 @@ function LeftHero() {
   return (
     <div>
       <div className="pill mono" style={{ marginBottom: 20 }}>
-        <span className="dot2" style={{ background: "var(--accent)" }} /> EVPN · 3 services × 3 cores · stock kernel
+        <span className="dot2" style={{ background: "var(--accent)" }} /> SONiC · zebra-rs in the bgp container · virtual switch
       </div>
       <h1 className="hero-h1" style={{
         fontSize: "clamp(32px, 4.6vw, 56px)", lineHeight: 1.06,
         margin: "0 0 20px", letterSpacing: -1.1, fontWeight: 400,
       }}>
-        EVPN E-LINE, E-LAN<br />
-        <span style={{ color: "var(--fg-soft)" }}>and </span>
-        <span className="accent">E-TREE.</span>
+        SONiC<br />
+        <span style={{ color: "var(--fg-soft)" }}>with </span>
+        <span className="accent">zebra-rs.</span>
       </h1>
       <p style={{
         fontSize: 17, lineHeight: 1.55, color: "var(--fg-soft)",
         maxWidth: 540, margin: "0 0 18px",
-      }}>All three Ethernet services over VXLAN, SR-MPLS and SRv6 — nine combinations, one configuration model. zebra-rs is the EVPN control plane; cradle-rs forwards in eBPF on a vanilla Linux kernel.</p>
-      <EvpnMatrix />
+      }}>zebra-rs 26.12.1 runs as SONiC's routing stack: one Rust process in the bgp container, in place of FRR's five daemons. Routes reach the ASIC through the pipeline SONiC already has, and ports, VLANs and BGP are edited in one candidate and applied with a single commit.</p>
+      <SonicSeams />
       <div className="hero-cta">
         <a className="btn btn-primary" href="install.html">
           Get started

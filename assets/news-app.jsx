@@ -24,7 +24,32 @@ function NewsApp() {
           <span style={{ color: "var(--fg)" }}>news</span>
         </div>
 
-        <section id="evpn" style={{ paddingTop: 0 }}>
+        <section id="sonic" style={{ paddingTop: 0 }}>
+          <SectionHeadN eyebrow="news" title="2026/12/01 — SONiC with zebra-rs" />
+          <div className="card" style={{ maxWidth: 860 }}>
+            <div className="mono" style={{ fontSize: 12.5, color: "var(--accent)", marginBottom: 12, letterSpacing: ".04em" }}>
+              2026 / 12 / 01
+            </div>
+            <p style={{ margin: "0 0 14px", fontSize: 16, lineHeight: 1.6, color: "var(--fg-soft)" }}>
+              <a href="https://github.com/zebra-rs/zebra-rs/releases/tag/v26.12.1" target="_blank" rel="noopener" style={{ color: "var(--accent)" }}>zebra-rs v26.12.1</a> runs as the routing stack of <span style={{ color: "var(--fg)" }}>SONiC</span>. It takes the
+              place of FRR in the <code>bgp</code> container: one Rust process instead of five daemons, with a YANG-based
+              configuration that is edited in a candidate and applied with <code>commit</code>. Nothing below the
+              container changes: <code>fpmsyncd</code>, <code>orchagent</code>, <code>syncd</code> and SAI are SONiC's own, untouched.
+            </p>
+            <ul style={{ margin: "0 0 14px", paddingLeft: 20, fontSize: 15.5, lineHeight: 1.7, color: "var(--fg-soft)" }}>
+              <li>Routes reach the ASIC through SONiC's FPM pipeline. The ASIC's acknowledgement comes back the same way: a route is marked <code>offloaded</code>, and BGP advertises it only then.</li>
+              <li>Every table of CONFIG_DB is the <code>sonic</code> subtree of zebra-rs's configuration, checked against SONiC's own 146 YANG modules. A <code>commit</code> of ports, VLANs or BGP is applied by SONiC's Generic Config Updater.</li>
+              <li>SONiC's <code>show</code> and <code>config</code> commands for BGP keep working, and the image peers over eBGP with a stock FRR SONiC.</li>
+            </ul>
+            <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: "var(--fg-soft)" }}>
+              The step-by-step guide on the{" "}
+              <a href="sonic.html" style={{ color: "var(--accent)" }}>SONiC page</a> builds the image, boots two switches in QEMU
+              and configures them. All of it is on the SONiC virtual switch so far; nothing has been run on hardware yet.
+            </p>
+          </div>
+        </section>
+
+        <section id="evpn" style={{ paddingTop: 48 }}>
           <SectionHeadN eyebrow="news" title="2026/10/19 — EVPN E-LINE, E-LAN and E-TREE" />
           <div className="card" style={{ maxWidth: 860 }}>
             <div className="mono" style={{ fontSize: 12.5, color: "var(--accent)", marginBottom: 12, letterSpacing: ".04em" }}>
