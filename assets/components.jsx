@@ -48,8 +48,8 @@ function Header({ mono, onToggleTheme, dark }) {
             <ZebraLogo size={34} mono={mono} intro />
             <span className="brand-word" style={{ fontSize: 22, letterSpacing: -0.2 }}>zebra-rs</span>
           </a>
-          <a href="https://github.com/zebra-rs/zebra-rs/releases/tag/v26.11.4" target="_blank" rel="noopener" className="pill mono brand-pill" title="Release notes — v26.11.4">
-            <span className="dot2" style={{ background: "var(--accent)" }}/> v26.11.4
+          <a href="https://github.com/zebra-rs/zebra-rs/releases/tag/v26.12.1" target="_blank" rel="noopener" className="pill mono brand-pill" title="Release notes — v26.12.1">
+            <span className="dot2" style={{ background: "var(--accent)" }}/> v26.12.1
           </a>
         </div>
         <nav className="site-nav">
@@ -495,7 +495,7 @@ function LeftHero() {
       <p style={{
         fontSize: 17, lineHeight: 1.55, color: "var(--fg-soft)",
         maxWidth: 540, margin: "0 0 18px",
-      }}>zebra-rs now runs as SONiC's routing stack: one Rust process in the bgp container, in place of FRR's five daemons. Routes reach the ASIC through the pipeline SONiC already has, and ports, VLANs and BGP are edited in one candidate and applied with a single commit.</p>
+      }}>zebra-rs 26.12.1 runs as SONiC's routing stack: one Rust process in the bgp container, in place of FRR's five daemons. Routes reach the ASIC through the pipeline SONiC already has, and ports, VLANs and BGP are edited in one candidate and applied with a single commit.</p>
       <SonicSeams />
       <div className="hero-cta">
         <a className="btn btn-primary" href="install.html">

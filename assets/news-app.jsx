@@ -31,7 +31,7 @@ function NewsApp() {
               2026 / 12 / 01
             </div>
             <p style={{ margin: "0 0 14px", fontSize: 16, lineHeight: 1.6, color: "var(--fg-soft)" }}>
-              zebra-rs now runs as the routing stack of <span style={{ color: "var(--fg)" }}>SONiC</span>. It takes the
+              <a href="https://github.com/zebra-rs/zebra-rs/releases/tag/v26.12.1" target="_blank" rel="noopener" style={{ color: "var(--accent)" }}>zebra-rs v26.12.1</a> runs as the routing stack of <span style={{ color: "var(--fg)" }}>SONiC</span>. It takes the
               place of FRR in the <code>bgp</code> container: one Rust process instead of five daemons, with a YANG-based
               configuration that is edited in a candidate and applied with <code>commit</code>. Nothing below the
               container changes: <code>fpmsyncd</code>, <code>orchagent</code>, <code>syncd</code> and SAI are SONiC's own, untouched.
