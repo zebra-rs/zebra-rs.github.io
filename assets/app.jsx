@@ -88,27 +88,26 @@ function App() {
         </div>
 
         <section id="news" style={{ paddingTop: 48 }}>
-          <SectionHead eyebrow="news" titleClass="news-title" title="2026/10/19 — EVPN E-LINE, E-LAN and E-TREE" />
+          <SectionHead eyebrow="news" titleClass="news-title" title="2026/12/01 — SONiC with zebra-rs" />
           <div className="card" style={{ maxWidth: 860 }}>
             <div className="mono" style={{ fontSize: 12.5, color: "var(--accent)", marginBottom: 12, letterSpacing: ".04em" }}>
-              2026 / 10 / 19
+              2026 / 12 / 01
             </div>
             <p style={{ margin: "0 0 14px", fontSize: 16, lineHeight: 1.6, color: "var(--fg-soft)" }}>
-              All three MEF Ethernet services — <span style={{ color: "var(--fg)" }}>E-LINE</span>,{" "}
-              <span style={{ color: "var(--fg)" }}>E-LAN</span> and <span style={{ color: "var(--fg)" }}>E-TREE</span> —
-              now run over all three cores: <span style={{ color: "var(--fg)" }}>VXLAN</span>,{" "}
-              <span style={{ color: "var(--fg)" }}>SR-MPLS</span> and <span style={{ color: "var(--fg)" }}>SRv6</span>.
-              That is nine combinations, all on a stock Linux kernel, with zebra-rs as the EVPN control plane and
-              cradle-rs as the eBPF data plane.
+              zebra-rs now runs as the routing stack of <span style={{ color: "var(--fg)" }}>SONiC</span>. It takes the
+              place of FRR in the <code>bgp</code> container: one Rust process instead of five daemons, with a YANG-based
+              configuration that is edited in a candidate and applied with <code>commit</code>. Nothing below the
+              container changes: <code>fpmsyncd</code>, <code>orchagent</code>, <code>syncd</code> and SAI are SONiC's own, untouched.
             </p>
             <ul style={{ margin: "0 0 14px", paddingLeft: 20, fontSize: 15.5, lineHeight: 1.7, color: "var(--fg-soft)" }}>
-              <li>One configuration model: switching encapsulation is the <code>encapsulation vxlan | mpls | srv6</code> knob plus its underlay.</li>
-              <li>E-TREE leaf isolation across the core: a leaf label on MPLS, a leaf argument on the End.DT2M SID on SRv6, and a coloured IMET on VXLAN.</li>
-              <li>cradle-rs fills what the kernel lacks — MPLS-to-bridge disposition, End.DX2 / End.DT2U / End.DT2M, and E-TREE and multihoming filters.</li>
+              <li>Routes reach the ASIC through SONiC's FPM pipeline. The ASIC's acknowledgement comes back the same way: a route is marked <code>offloaded</code>, and BGP advertises it only then.</li>
+              <li>Every table of CONFIG_DB is the <code>sonic</code> subtree of zebra-rs's configuration, checked against SONiC's own 146 YANG modules. A <code>commit</code> of ports, VLANs or BGP is applied by SONiC's Generic Config Updater.</li>
+              <li>SONiC's <code>show</code> and <code>config</code> commands for BGP keep working, and the image peers over eBGP with a stock FRR SONiC.</li>
             </ul>
             <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: "var(--fg-soft)" }}>
-              Read the full write-up, with configs and packet captures, on the{" "}
-              <a href="evpn.html" style={{ color: "var(--accent)" }}>EVPN page</a>. Three playsets reproduce the same topology on a laptop.
+              The step-by-step guide on the{" "}
+              <a href="sonic.html" style={{ color: "var(--accent)" }}>SONiC page</a> builds the image, boots two switches in QEMU
+              and configures them. All of it is on the SONiC virtual switch so far; nothing has been run on hardware yet.
             </p>
             <p style={{ margin: "14px 0 0", fontSize: 15, lineHeight: 1.6, color: "var(--fg-soft)" }}>
               See <a href="news.html" style={{ color: "var(--accent)" }}>all news</a> for earlier announcements.
