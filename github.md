@@ -6,13 +6,14 @@ path: book/src
 
 ## Last sync
 
-date: 2026-10-18T19:34:26Z
+date: 2026-12-07T02:10:49Z
+commit: aa4ff91b3de6
 
 ### Updated in this project
 
-- Refreshed all 145 book chapters into `book/docs-data.js` (the data file `docs.html` loads).
-- 149 chapters (was 145). New: BGP bestpath MED, EVPN single-active, EVPN dup-addr, EVPN E-Tree, BGP/IS-IS/OSPF/OSPFv3/policy show chapters, RIB. Version pill bumped to v26.10.2.
-- Cleaned up temp chunk files and root-level `.md` copies after the rebuild.
+- Rebuilt `book/docs-data.js` (the data file `docs.html` loads) from a local checkout of the repo's `book/src`.
+- 152 files (was 149). New: DHCP Client, BGP update-source, IS-IS Metric Style. 38 existing chapters changed.
+- `protocols.html` (`assets/rfcs.jsx`) and `install.html` were not re-synced; their source chapters changed.
 
 ## Screen map
 
@@ -38,6 +39,8 @@ date: 2026-10-18T19:34:26Z
   from that sweep.
 
 ## Sync history
+
+- 2026-10-18T19:34:26Z — 149 chapters (was 145); added BGP bestpath MED, EVPN single-active, EVPN dup-addr, EVPN E-Tree, BGP/IS-IS/OSPF/OSPFv3/policy show chapters, RIB.
 
 - 2026-09-25T03:25:10Z — commit 79feacc05663 — 145 chapters, content refresh.
 
