@@ -42,7 +42,9 @@ const ISIS_D_DATA = {
   ],
 };
 
-function IsisFleetPanel() {
+/* open:   a URL for an "open ↗" link in the header (the panel's own page);
+   height: the drawing's height, in place of .panel-body's. */
+function IsisFleetPanel({ open, height } = {}) {
   const wrapRef = useRefD(null);
   const svgRef = useRefD(null);
 
@@ -165,9 +167,10 @@ function IsisFleetPanel() {
         <span>— {ISIS_D_DATA.level} · {ISIS_D_DATA.nodes.length} nodes</span>
         <span style={{ marginLeft: "auto", display: "inline-flex", gap: 14 }}>
           <span><span style={{ color: "#4ec17a" }}>●</span> metric</span>
+          {open && <a href={open} style={{ color: "var(--accent)" }}>open ↗</a>}
         </span>
       </div>
-      <div ref={wrapRef} className="panel-body" style={{ padding: 0 }}>
+      <div ref={wrapRef} className="panel-body" style={{ padding: 0, ...(height ? { height } : {}) }}>
         <svg ref={svgRef} style={{ display: "block", width: "100%", height: "100%" }} />
       </div>
     </div>
