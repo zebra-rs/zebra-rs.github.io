@@ -38,6 +38,13 @@ function AIApp() {
   useEffectAI(() => { document.documentElement.classList.toggle("dark", dark); localStorage.setItem("z.dark", dark ? "1" : "0"); }, [dark]);
   useEffectAI(() => { document.documentElement.style.setProperty("--accent", accent); localStorage.setItem("z.accent", accent); }, [accent]);
   useEffectAI(() => { localStorage.setItem("z.mono", mono ? "1" : "0"); }, [mono]);
+  // The page is drawn after load, so the browser cannot scroll to a #fragment
+  // by itself (ai.html#isis-topology): scroll once it is there.
+  useEffectAI(() => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el) el.scrollIntoView();
+  }, []);
 
   return (
     <div data-screen-label="AI" style={{ position: "relative", zIndex: 1 }}>
@@ -120,8 +127,8 @@ function AIApp() {
             With this information, we can get a graph information. Here is a visulization of
             this phase.
           </p>
-          <div style={{ margin: "0 0 20px" }}>
-            <IsisFleetPanel />
+          <div id="isis-topology" style={{ margin: "0 0 20px", scrollMarginTop: 88 }}>
+            <IsisFleetPanel open="isis-topology.html" />
             <div style={{
               marginTop: 10, fontFamily: "var(--font-mono)", fontSize: 11,
               color: "var(--fg-muted)", textAlign: "center",
