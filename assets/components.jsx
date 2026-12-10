@@ -53,6 +53,7 @@ function Header({ mono, onToggleTheme, dark }) {
           </a>
         </div>
         <nav className="site-nav">
+          <a className="nav-link nav-link-secondary" href="vpp.html" style={{ color: "var(--fg-soft)" }}>VPP</a>
           <a className="nav-link nav-link-secondary" href="sonic.html" style={{ color: "var(--fg-soft)" }}>SONiC</a>
           <a className="nav-link nav-link-secondary" href="ai.html" style={{ color: "var(--fg-soft)" }}>AI</a>
           <a className="nav-link nav-link-secondary" href="evpn.html" style={{ color: "var(--fg-soft)" }}>EVPN</a>
