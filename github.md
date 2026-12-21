@@ -6,21 +6,22 @@ path: book/src
 
 ## Last sync
 
-date: 2026-12-09T10:32:26Z
-commit: ba07f83f0e11
+date: 2026-12-21T23:48:51Z
+commit: 916c1d18ea3b
 
 ### Updated in this project
 
 - Rebuilt `book/docs-data.js` (the data file `docs.html` loads) from a local checkout of the repo's `book/src`.
-- 159 files (was 152). New: BGP BMP, BGP RPKI origin validation, IS-IS over GRE, VPP data plane (overview, building, configuration, running). 29 existing chapters changed.
-- `protocols.html` (`assets/rfcs.jsx`) and `install.html` were not re-synced; the supported-RFCs appendix changed again.
+- 161 files (was 159). New: Monitoring BGP with SNMP, Watching Events Live (`monitor`). 20 existing chapters changed. Version pill bumped to v26.12.4.
+- Re-synced `protocols.html`: `RFC_AREAS` in `assets/rfcs.jsx` rebuilt word for word from `appendix-b-supported-rfcs.md` (155 entries, was 123), one tab per appendix section; new STAMP tab. Descriptions keep the appendix's `code` spans and chapter links, rendered by `rfcInline`.
+- `install.html` was not re-synced.
 
 ## Screen map
 
 | Screen | Built from |
 | --- | --- |
 | docs.html | `book/src/*.md` (all 145 chapters, via `book/docs-data.js`); sidebar order from `book/src/SUMMARY.md` |
-| protocols.html | `book/src/appendix-b-supported-rfcs.md` (mirrored into `assets/rfcs.jsx`) |
+| protocols.html | `book/src/appendix-b-supported-rfcs.md` (mirrored word for word into `RFC_AREAS` of `assets/rfcs.jsx`, one tab per `##` section) |
 | install.html | `book/src/ch-00-06-install.md`, `book/src/ch-00-07-building.md` |
 | evpn.html | `docs/blog/evpn-e-line-e-lan-e-tree.md` (via `assets/evpn-md.js`), `docs/blog/images/evpn-services-architecture.svg`, `playset/images/BgpEvpnServices.svg` |
 | playset.html | repo `playset/` READMEs + `playset/images/*.png` |
@@ -39,6 +40,8 @@ commit: ba07f83f0e11
   from that sweep.
 
 ## Sync history
+
+- 2026-12-09T10:32:26Z — commit ba07f83f0e11 — 159 files (was 152); added BGP BMP, BGP RPKI, IS-IS over GRE, VPP data plane.
 
 - 2026-12-07T02:10:49Z — commit aa4ff91b3de6 — 152 files (was 149); added DHCP Client, BGP update-source, IS-IS Metric Style.
 

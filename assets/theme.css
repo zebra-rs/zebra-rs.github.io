@@ -344,7 +344,7 @@ kbd {
 .rfc-foot {
   margin-top: 22px; font-size: 12px; color: var(--fg-muted);
 }
-.rfc-foot a { color: var(--accent); border-bottom: 1px solid color-mix(in oklab, var(--accent) 40%, transparent); }
+.rfc-foot a, .rfc-desc a { color: var(--accent); border-bottom: 1px solid color-mix(in oklab, var(--accent) 40%, transparent); }
 
 @media (max-width: 780px) {
   .rfc-list { grid-template-columns: 1fr; gap: 0; }
