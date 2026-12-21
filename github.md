@@ -6,13 +6,13 @@ path: book/src
 
 ## Last sync
 
-date: 2026-12-09T10:32:26Z
-commit: ba07f83f0e11
+date: 2026-12-21T23:48:51Z
+commit: 916c1d18ea3b
 
 ### Updated in this project
 
 - Rebuilt `book/docs-data.js` (the data file `docs.html` loads) from a local checkout of the repo's `book/src`.
-- 159 files (was 152). New: BGP BMP, BGP RPKI origin validation, IS-IS over GRE, VPP data plane (overview, building, configuration, running). 29 existing chapters changed.
+- 161 files (was 159). New: Monitoring BGP with SNMP, Watching Events Live (`monitor`). 20 existing chapters changed. Version pill bumped to v26.12.4.
 - `protocols.html` (`assets/rfcs.jsx`) and `install.html` were not re-synced; the supported-RFCs appendix changed again.
 
 ## Screen map
@@ -39,6 +39,8 @@ commit: ba07f83f0e11
   from that sweep.
 
 ## Sync history
+
+- 2026-12-09T10:32:26Z — commit ba07f83f0e11 — 159 files (was 152); added BGP BMP, BGP RPKI, IS-IS over GRE, VPP data plane.
 
 - 2026-12-07T02:10:49Z — commit aa4ff91b3de6 — 152 files (was 149); added DHCP Client, BGP update-source, IS-IS Metric Style.
 
