@@ -13,14 +13,15 @@ commit: 916c1d18ea3b
 
 - Rebuilt `book/docs-data.js` (the data file `docs.html` loads) from a local checkout of the repo's `book/src`.
 - 161 files (was 159). New: Monitoring BGP with SNMP, Watching Events Live (`monitor`). 20 existing chapters changed. Version pill bumped to v26.12.4.
-- `protocols.html` (`assets/rfcs.jsx`) and `install.html` were not re-synced; the supported-RFCs appendix changed again.
+- Re-synced `protocols.html`: `RFC_AREAS` in `assets/rfcs.jsx` rebuilt word for word from `appendix-b-supported-rfcs.md` (155 entries, was 123), one tab per appendix section; new STAMP tab. Descriptions keep the appendix's `code` spans and chapter links, rendered by `rfcInline`.
+- `install.html` was not re-synced.
 
 ## Screen map
 
 | Screen | Built from |
 | --- | --- |
 | docs.html | `book/src/*.md` (all 145 chapters, via `book/docs-data.js`); sidebar order from `book/src/SUMMARY.md` |
-| protocols.html | `book/src/appendix-b-supported-rfcs.md` (mirrored into `assets/rfcs.jsx`) |
+| protocols.html | `book/src/appendix-b-supported-rfcs.md` (mirrored word for word into `RFC_AREAS` of `assets/rfcs.jsx`, one tab per `##` section) |
 | install.html | `book/src/ch-00-06-install.md`, `book/src/ch-00-07-building.md` |
 | evpn.html | `docs/blog/evpn-e-line-e-lan-e-tree.md` (via `assets/evpn-md.js`), `docs/blog/images/evpn-services-architecture.svg`, `playset/images/BgpEvpnServices.svg` |
 | playset.html | repo `playset/` READMEs + `playset/images/*.png` |
