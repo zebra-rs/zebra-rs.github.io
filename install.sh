@@ -6,7 +6,8 @@
 # Installs the stable channel by default. For nightly builds:
 #   curl -fsSL https://zebra.rs/install.sh | ZEBRA_RS_CHANNEL=nightly sh
 #
-# Supported: Ubuntu 22.04 (jammy), 24.04 (noble), 26.04 (resolute), amd64/arm64.
+# Supported: Ubuntu 22.04 (jammy), 24.04 (noble), 26.04 (resolute) and
+# Debian 13 (trixie), amd64/arm64.
 # POSIX sh, no gpg required (apt reads the armored key directly). No interactive prompts.
 set -eu
 
@@ -14,7 +15,7 @@ REPO_BASE="https://github.com/zebra-rs/zebra-rs.github.io/releases/download"
 KEY_URL="https://zebra.rs/apt/zebra-rs-archive-keyring.asc"
 KEYRING="/etc/apt/keyrings/zebra-rs.asc"
 SOURCES="/etc/apt/sources.list.d/zebra-rs.sources"
-SUPPORTED="jammy noble resolute"
+SUPPORTED="jammy noble resolute trixie"
 
 if [ -t 1 ]; then
   C_I=$(printf '\033[1;34m'); C_E=$(printf '\033[1;31m'); C_0=$(printf '\033[0m')
@@ -42,20 +43,20 @@ main() {
   [ -r /etc/os-release ] || die "/etc/os-release not found; cannot detect your release."
   . /etc/os-release
   codename="${VERSION_CODENAME:-}"
-  [ -n "$codename" ] || die "could not detect your Ubuntu codename (VERSION_CODENAME)."
+  [ -n "$codename" ] || die "could not detect your release codename (VERSION_CODENAME)."
 
   found=0
   for c in $SUPPORTED; do
     if [ "$c" = "$codename" ]; then found=1; break; fi
   done
-  [ "$found" = 1 ] || die "Ubuntu '$codename' is not supported (supported: $SUPPORTED). See https://zebra.rs/apt/"
+  [ "$found" = 1 ] || die "'$codename' is not supported (supported: $SUPPORTED). See https://zebra.rs/apt/"
 
   if [ "$(id -u)" = 0 ]; then SUDO=; else
     command -v sudo >/dev/null 2>&1 || die "this installer needs root; re-run as root or install sudo."
     SUDO=sudo
   fi
 
-  info "Setting up zebra-rs ${ZEBRA_RS_CHANNEL:-stable} repo for Ubuntu ${codename} (${tag}-${codename})"
+  info "Setting up zebra-rs ${ZEBRA_RS_CHANNEL:-stable} repo for ${codename} (${tag}-${codename})"
 
   # Archive key: armored is fine, apt (>= 2.4 / jammy) reads it directly -- no gpg needed.
   tmp=$(mktemp)
