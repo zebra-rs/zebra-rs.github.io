@@ -26,14 +26,15 @@
 <body>
 
 <h1>zebra-rs APT repository</h1>
-<p class="sub">Install and auto-update zebra-rs on Ubuntu via <code>apt</code>.</p>
+<p class="sub">Install and auto-update zebra-rs on Ubuntu and Debian via <code>apt</code>.</p>
 
 <h2>Supported releases</h2>
 <table>
-  <tr><th>Ubuntu</th><th>Codename</th><th>amd64</th><th>arm64</th></tr>
-  <tr><td>22.04 LTS</td><td>jammy</td><td>✓</td><td>✓</td></tr>
-  <tr><td>24.04 LTS</td><td>noble</td><td>✓</td><td>✓</td></tr>
-  <tr><td>26.04</td><td>resolute</td><td>✓</td><td>✓</td></tr>
+  <tr><th>Release</th><th>Codename</th><th>amd64</th><th>arm64</th></tr>
+  <tr><td>Ubuntu 22.04 LTS</td><td>jammy</td><td>✓</td><td>✓</td></tr>
+  <tr><td>Ubuntu 24.04 LTS</td><td>noble</td><td>✓</td><td>✓</td></tr>
+  <tr><td>Ubuntu 26.04</td><td>resolute</td><td>✓</td><td>✓</td></tr>
+  <tr><td>Debian 13</td><td>trixie</td><td>✓</td><td>✓</td></tr>
 </table>
 
 <h2>Install (stable channel)</h2>
@@ -43,7 +44,7 @@ sudo install -d -m 0755 /etc/apt/keyrings
 curl -fsSL https://zebra.rs/apt/zebra-rs-archive-keyring.asc \
   | sudo gpg --dearmor --yes -o /etc/apt/keyrings/zebra-rs.gpg
 
-# 2. Add the repo for this machine's Ubuntu release
+# 2. Add the repo for this machine's release
 . /etc/os-release
 base=https://github.com/zebra-rs/zebra-rs.github.io/releases/download
 sudo tee /etc/apt/sources.list.d/zebra-rs.sources &gt;/dev/null &lt;&lt;EOF
@@ -88,7 +89,7 @@ sudo rm -f /etc/apt/sources.list.d/zebra-rs.sources \
 sudo apt-get update</code></pre>
 
 <footer>
-  Not on a supported Ubuntu release? Grab a <code>.deb</code> directly from the
+  Not on a supported release? Grab a <code>.deb</code> directly from the
   <a href="https://github.com/zebra-rs/zebra-rs/releases">GitHub releases</a> page.
 </footer>
 
