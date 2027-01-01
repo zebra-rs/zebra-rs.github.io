@@ -6,15 +6,15 @@ path: book/src
 
 ## Last sync
 
-date: 2026-12-21T23:48:51Z
-commit: 916c1d18ea3b
+date: 2027-01-01T03:37:59Z
+commit: ea72058b4204
 
 ### Updated in this project
 
 - Rebuilt `book/docs-data.js` (the data file `docs.html` loads) from a local checkout of the repo's `book/src`.
-- 161 files (was 159). New: Monitoring BGP with SNMP, Watching Events Live (`monitor`). 20 existing chapters changed. Version pill bumped to v26.12.4.
-- Re-synced `protocols.html`: `RFC_AREAS` in `assets/rfcs.jsx` rebuilt word for word from `appendix-b-supported-rfcs.md` (155 entries, was 123), one tab per appendix section; new STAMP tab. Descriptions keep the appendix's `code` spans and chapter links, rendered by `rfcInline`.
-- `install.html` was not re-synced.
+- 163 files (was 161). New: BGP Route Redistribution, IS-IS Authentication. 48 existing chapters changed. Version pill bumped to v26.12.5.
+- Re-synced `protocols.html` (`RFC_AREAS` in `assets/rfcs.jsx`, word for word from the appendix): 158 entries (was 155); added RFC 5396, RFC 9135, RFC 10039.
+- `install.html` was not re-synced; its source chapter changed.
 
 ## Screen map
 
@@ -40,6 +40,8 @@ commit: 916c1d18ea3b
   from that sweep.
 
 ## Sync history
+
+- 2026-12-21T23:48:51Z — commit 916c1d18ea3b — 161 files (was 159); added BGP SNMP, monitor; protocols.html re-synced (155 entries, STAMP tab added).
 
 - 2026-12-09T10:32:26Z — commit ba07f83f0e11 — 159 files (was 152); added BGP BMP, BGP RPKI, IS-IS over GRE, VPP data plane.
 
